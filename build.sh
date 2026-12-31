@@ -53,4 +53,6 @@ EOF
 (cd build && zip -qry "$NAME.ipa" Payload)
 mv "$APP" "build/$NAME.app"
 rmdir build/Payload
-echo "Built build/$NAME.app and build/$NAME.ipa (unsigned)"
+# Zipped copy: GitHub artifacts drop the executable bit from a bare .app
+(cd build && zip -qry "$NAME.app.zip" "$NAME.app")
+echo "Built build/$NAME.app, build/$NAME.app.zip and build/$NAME.ipa (unsigned)"

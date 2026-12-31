@@ -9,4 +9,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: FreeStuff
-          path: build/FreeStuff.ipa
+          path: |
+            build/FreeStuff.app.zip
+            build/FreeStuff.ipa
